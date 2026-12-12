@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red de Aprendizaje</title>
+  <!-- Tipografía de alta legibilidad para personas con dificultades visuales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- ENCABEZADO COMÚN CON NAVEGACIÓN DINÁMICA POR ROL -->
+    <header class="top-header" role="banner">
+      <div class="header-container">
+        <div class="brand-group">
+          <div class="logo-box" aria-label="Logo Red de Aprendizaje">RA</div>
+          <p class="session-status" id="session-status" aria-live="polite">
+            Inicio de sesión como <strong>Participante</strong>
+          </p>
+        </div>
+
+        <div class="header-divider" aria-hidden="true"></div>
+
+        <!-- Menú horizontal de 3 cuadros (se actualiza según el rol activo) -->
+        <nav class="main-nav" id="main-nav" aria-label="Navegación principal"></nav>
+      </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content" id="main-content">
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 1: PARTICIPANTE                                  -->
+      <!-- ========================================================= -->
+      <section id="view-participante" class="role-screen active" aria-labelledby="welcome-participante">
+        <div class="welcome-bar">
+          <h1 id="welcome-participante" class="welcome-title">BIENVENIDO Alonso López</h1>
+
+          <!-- Botón de campanita debajo del menú, arriba a la derecha -->
+          <div class="notification-anchor">
+            <button
+              type="button"
+              id="btn-notifications"
+              class="btn-bell"
+              aria-label="Abrir notificaciones"
+              aria-expanded="false"
+              aria-controls="notifications-drawer"
+            >
+              <span class="bell-icon" aria-hidden="true">🔔</span>
+              <span class="bell-label">Notificaciones</span>
+              <span class="badge-count" id="notif-badge">2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Subvista: INICIO (Actividades + Filtro) -->
+        <div id="part-sub-inicio" class="subview active">
+          <div class="section-toolbar">
+            <h2 class="section-title">ACTIVIDADES</h2>
+            <button
+              type="button"
+              id="btn-toggle-filter"
+              class="btn-primary"
+              aria-expanded="false"
+              aria-controls="filter-panel"
+            >
+              ⚙ Filtrar actividades
+            </button>
+          </div>
+
+          <!-- Panel de filtros: Temas que ya domina y Nivel de esfuerzo -->
+          <div id="filter-panel" class="filter-panel hidden" role="region" aria-label="Filtros de actividades">
+            <div class="filter-group">
+              <fieldset>
+                <legend>Ocultar temas que ya dominas:</legend>
+                <label class="check-option">
+                  <input type="checkbox" name="mastered" value="programacion"> Programación (C++, Python, JS)
+                </label>
+                <label class="check-option">
+                  <input type="checkbox" name="mastered" value="fisica"> Física
+                </label>
+                <label class="check-option">
+                  <input type="checkbox" name="mastered" value="web"> Desarrollo Web
+                </label>
+              </fieldset>
+            </div>
+
+            <div class="filter-group">
+              <label for="effort-filter" class="select-label">Nivel de esfuerzo deseado:</label>
+              <select id="effort-filter" class="input-control">
+                <option value="todos">Todos los niveles</option>
+                <option value="bajo">Bajo (30 - 45 min)</option>
+                <option value="medio">Medio (1 hora)</option>
+                <option value="alto">Alto (1.5 - 2 horas)</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button type="button" id="btn-reset-filters" class="btn-outline">Limpiar filtros</button>
+            </div>
+          </div>
+
+          <!-- 3 cuadros horizontales separados -->
+          <div id="participant-activities-grid" class="cards-grid" aria-live="polite"></div>
+        </div>
+
+        <!-- Subvista: GRABACIONES (desde el menú hamburguesa) -->
+        <div id="part-sub-grabaciones" class="subview">
+          <div class="section-toolbar">
+            <h2 class="section-title">GRABACIONES DE ACTIVIDADES</h2>
+            <button type="button" class="btn-outline" data-part-nav="inicio">← Volver a Actividades</button>
+          </div>
+          <div class="cards-grid">
+            <article class="activity-card">
+              <span class="card-tag">Grabación HD • Subtitulada</span>
+              <h3>Introducción a Punteros en C++</h3>
+              <p>Duración: 42 min • Impartida el 5 Dic 2026</p>
+              <button type="button" class="btn-primary btn-full" onclick="showToast('Reproduciendo grabación de C++...')">Ver grabación</button>
+            </article>
+            <article class="activity-card">
+              <span class="card-tag">Grabación HD • Subtitulada</span>
+              <h3>Automatización rápida con Python y JS</h3>
+              <p>Duración: 55 min • Impartida el 8 Dic 2026</p>
+              <button type="button" class="btn-primary btn-full" onclick="showToast('Reproduciendo grabación de Python y JS...')">Ver grabación</button>
+            </article>
+            <article class="activity-card">
+              <span class="card-tag">Grabación HD • Subtitulada</span>
+              <h3>Repaso práctico de Física 2</h3>
+              <p>Duración: 48 min • Impartida el 10 Dic 2026</p>
+              <button type="button" class="btn-primary btn-full" onclick="showToast('Reproduciendo grabación de Física 2...')">Ver grabación</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Subvista: CONTENIDO COMPARTIDO (desde el menú hamburguesa) -->
+        <div id="part-sub-contenido" class="subview">
+          <div class="section-toolbar">
+            <h2 class="section-title">CONTENIDO COMPARTIDO</h2>
+            <button type="button" class="btn-outline" data-part-nav="inicio">← Volver a Actividades</button>
+          </div>
+          <div class="cards-grid">
+            <article class="activity-card">
+              <span class="card-tag">Guía PDF • 1.2 MB</span>
+              <h3>Guía rápida de sintaxis C++</h3>
+              <p>Material de consulta con ejercicios resueltos paso a paso.</p>
+              <button type="button" class="btn-primary btn-full" onclick="showToast('Descargando Guía de C++...')">Descargar material</button>
+            </article>
+            <article class="activity-card">
+              <span class="card-tag">Repositorio • Código</span>
+              <h3>Plantillas de Python y JavaScript</h3>
+              <p>Ejemplos prácticos listos para ejecutar en tu navegador.</p>
+              <button type="button" class="btn-primary btn-full" onclick="showToast('Abriendo plantillas de Python y JS...')">Abrir material</button>
+            </article>
+            <article class="activity-card">
+              <span class="card-tag">Formulario • PDF</span>
+              <h3>Resumen visual de Física 2</h3>
+              <p>Fórmulas clave explicadas con diagramas de alto contraste.</p>
+              <button type="button" class="btn-primary btn-full" onclick="showToast('Descargando Resumen de Física 2...')">Descargar material</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Subvista: PERFIL -->
+        <div id="part-sub-perfil" class="subview">
+          <div class="section-toolbar">
+            <h2 class="section-title">MI PERFIL (PARTICIPANTE)</h2>
+            <button type="button" class="btn-outline" data-part-nav="inicio">← Volver a Actividades</button>
+          </div>
+          <div class="profile-panel">
+            <p><strong>Nombre completo:</strong> Alonso López</p>
+            <p><strong>Rol actual:</strong> Participante</p>
+            <p><strong>Correo:</strong> alonso.lopez@redaprendizaje.org</p>
+            <p><strong>Áreas de interés:</strong> Programación práctica, Física aplicada, Inteligencia Artificial</p>
+            <div class="accessibility-box">
+              <h3>Preferencias de lectura</h3>
+              <button type="button" id="btn-toggle-font" class="btn-primary">Aumentar tamaño de letra</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 2: ENTREVISTADO                                  -->
+      <!-- ========================================================= -->
+      <section id="view-entrevistado" class="role-screen" aria-labelledby="welcome-entrevistado">
+        <div class="welcome-bar">
+          <h1 id="welcome-entrevistado" class="welcome-title">BIENVENIDO Alonso López</h1>
+        </div>
+
+        <!-- Subvista: INICIO -->
+        <div id="ent-sub-inicio" class="subview active">
+          <!-- Notificación de cierre inesperado + botón de continuar -->
+          <div id="unexpected-logout-banner" class="alert-banner" role="alert">
+            <div class="alert-text">
+              <strong>Aviso de sesión:</strong> Parece que se ha cerrado tu sesión inesperadamente durante la actividad <em>"Clase de RUST"</em> (60% completado).
+            </div>
+            <button type="button" id="btn-continue-activities" class="btn-primary">
+              ¿DESEA CONTINUAR CON LAS ACTIVIDADES?
+            </button>
+          </div>
+
+          <div class="section-toolbar">
+            <h2 class="section-title">ACTIVIDADES</h2>
+            <p class="helper-hint">Haz clic en cualquier <strong>#hashtag</strong> para ver su significado simple.</p>
+          </div>
+
+          <!-- 3 cuadros horizontales con hashtags simples -->
+          <div class="cards-grid">
+            <article class="activity-card">
+              <h3>Clase de RUST</h3>
+              <p>Aprende a escribir programas rápidos y seguros paso a paso sin experiencia previa en el lenguaje.</p>
+              <div class="hashtag-list" aria-label="Etiquetas temáticas">
+                <button type="button" class="hashtag-pill" data-tag="programacion">#programacion</button>
+              </div>
+              <button type="button" class="btn-primary btn-full" onclick="showToast('Ingresando a Clase de RUST...')">Ingresar a la actividad</button>
+            </article>
+
+            <article class="activity-card">
+              <h3>Clase de Ley de BIOT-SAVART</h3>
+              <p>Explicación práctica sobre cómo las corrientes eléctricas generan campos magnéticos a su alrededor.</p>
+              <div class="hashtag-list" aria-label="Etiquetas temáticas">
+                <button type="button" class="hashtag-pill" data-tag="fisica">#fisica</button>
+                <button type="button" class="hashtag-pill" data-tag="leyes">#Leyes</button>
+              </div>
+              <button type="button" class="btn-primary btn-full" onclick="showToast('Ingresando a Ley de BIOT-SAVART...')">Ingresar a la actividad</button>
+            </article>
+
+            <article class="activity-card">
+              <h3>Cómo crear una IA</h3>
+              <p>Taller guiado para dar instrucciones claras a modelos de inteligencia artificial de forma segura.</p>
+              <div class="hashtag-list" aria-label="Etiquetas temáticas">
+                <button type="button" class="hashtag-pill" data-tag="prompts">#prompts</button>
+                <button type="button" class="hashtag-pill" data-tag="ia">#ia</button>
+                <button type="button" class="hashtag-pill" data-tag="ciberseguridad">#ciberseguridad</button>
+              </div>
+              <button type="button" class="btn-primary btn-full" onclick="showToast('Ingresando a Cómo crear una IA...')">Ingresar a la actividad</button>
+            </article>
+          </div>
+
+          <!-- Explicación accesible de hashtags -->
+          <div id="hashtag-explainer" class="explainer-box hidden" aria-live="polite"></div>
+        </div>
+
+        <!-- Subvista: AVANCES (Estadísticas propias) -->
+        <div id="ent-sub-avances" class="subview">
+          <div class="section-toolbar">
+            <h2 class="section-title">MIS AVANCES Y ESTADÍSTICAS</h2>
+            <button type="button" class="btn-outline" data-ent-nav="inicio">← Volver a Inicio</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-number">6</span>
+              <span class="stat-label">Actividades completadas</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">12.5 h</span>
+              <span class="stat-label">Tiempo total de práctica</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">85%</span>
+              <span class="stat-label">Constancia mensual</span>
+            </div>
+          </div>
+
+          <div class="progress-list">
+            <h3>Progreso por actividad reciente</h3>
+            <div class="progress-item">
+              <div class="progress-meta">
+                <span>Clase de RUST (#programacion)</span>
+                <strong>60%</strong>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" style="width: 60%;"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-meta">
+                <span>Clase de Ley de BIOT-SAVART (#fisica)</span>
+                <strong>100%</strong>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-meta">
+                <span>Cómo crear un JAILBREAK de IA (#ia)</span>
+                <strong>35%</strong>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" style="width: 35%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subvista: PERFIL -->
+        <div id="ent-sub-perfil" class="subview">
+          <div class="section-toolbar">
+            <h2 class="section-title">MI PERFIL (ENTREVISTADO)</h2>
+            <button type="button" class="btn-outline" data-ent-nav="inicio">← Volver a Inicio</button>
+          </div>
+          <div class="profile-panel">
+            <p><strong>Nombre completo:</strong> Alonso López</p>
+            <p><strong>Rol actual:</strong> Entrevistado / Aprendiz en seguimiento</p>
+            <p><strong>Recuperación automática:</strong> Activada (guarda el progreso cada minuto)</p>
+            <p><strong>Etiquetas simplificadas:</strong> Activadas para facilitar la lectura</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 3: ORGANIZADOR                                   -->
+      <!-- ========================================================= -->
+      <section id="view-organizador" class="role-screen" aria-labelledby="welcome-organizador">
+        <div class="welcome-bar">
+          <h1 id="welcome-organizador" class="welcome-title">BIENVENIDO Alonso López</h1>
+        </div>
+
+        <!-- Subvista: INICIO (Configurar actividad + 2 botones a la derecha) -->
+        <div id="org-sub-inicio" class="subview active">
+          <div class="section-toolbar">
+            <h2 class="section-title">ACTIVIDADES QUE PUEDE ORGANIZAR</h2>
+          </div>
+
+          <div class="organizer-workspace">
+            <!-- Cuadro izquierdo: Configuración de la clase o actividad -->
+            <div class="config-box">
+              <h3>Configurar clase o actividad</h3>
+              <form id="organizer-activity-form">
+                <div class="form-row">
+                  <label for="org-title">Nombre de la actividad</label>
+                  <input type="text" id="org-title" class="input-control" value="Taller práctico de Python y JS" required>
+                </div>
+
+                <div class="form-row-two">
+                  <div class="form-row">
+                    <label for="org-date">Fecha y hora</label>
+                    <input type="text" id="org-date" class="input-control" value="18 Dic 2026 - 18:00" required>
+                  </div>
+                  <div class="form-row">
+                    <label for="org-place">Lugar o enlace</label>
+                    <input type="text" id="org-place" class="input-control" value="Sala Virtual 2 / Aula B" required>
+                  </div>
+                </div>
+
+                <div class="form-row-two">
+                  <div class="form-row">
+                    <label for="org-level">Experiencia recomendada</label>
+                    <select id="org-level" class="input-control">
+                      <option value="Principiante">Principiante (sin base previa)</option>
+                      <option value="Intermedio" selected>Intermedio (conceptos básicos)</option>
+                      <option value="Avanzado">Avanzado (práctica intensiva)</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <label for="org-capacity">Cupo máximo</label>
+                    <input type="number" id="org-capacity" class="input-control" value="25" min="5" max="200">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label for="org-materials">Materiales a preparar</label>
+                  <textarea id="org-materials" class="input-control" rows="3">Guía impresa en letra grande, 15 computadoras con navegador actualizado y repositorio de ejemplos.</textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Guardar configuración de actividad</button>
+              </form>
+            </div>
+
+            <!-- Derecha del cuadro: 2 botones clave -->
+            <aside class="organizer-actions" aria-label="Acciones rápidas del organizador">
+              <div class="action-card">
+                <h3>Control de recursos</h3>
+                <p>Revisa y ajusta materiales o cupos antes de iniciar para evitar conflictos con los participantes.</p>
+                <button type="button" id="btn-open-resources" class="btn-primary btn-full">
+                  Ajustar recursos
+                </button>
+              </div>
+
+              <div class="action-card">
+                <h3>Aviso a participantes</h3>
+                <p>Envía un mensaje inmediato a todos los inscritos si cambia la fecha, hora o lugar.</p>
+                <button type="button" id="btn-open-global-notif" class="btn-primary btn-full">
+                  Notificación global
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Subvista: ORGANIZADORES (Asistentes, experiencia y materiales) -->
+        <div id="org-sub-organizadores" class="subview">
+          <div class="section-toolbar">
+            <h2 class="section-title">PANEL DE ORGANIZADORES</h2>
+            <button type="button" class="btn-outline" data-org-nav="inicio">← Volver a Configuración</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-number" id="org-attendees-count">18 / 25</span>
+              <span class="stat-label">Participantes inscritos</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">65%</span>
+              <span class="stat-label">Nivel principiante</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number" id="org-materials-status">3 / 4</span>
+              <span class="stat-label">Materiales confirmados</span>
+            </div>
+          </div>
+
+          <div class="organizer-details-grid">
+            <div class="info-box">
+              <h3>Experiencia de los asistentes</h3>
+              <ul class="clean-list">
+                <li><strong>12 participantes:</strong> Principiantes (requieren guía paso a paso).</li>
+                <li><strong>4 participantes:</strong> Nivel intermedio (conocen lógica básica).</li>
+                <li><strong>2 participantes:</strong> Nivel avanzado (pueden apoyar en dinámicas).</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <h3>Lista de materiales a preparar</h3>
+              <ul class="clean-list" id="org-checklist">
+                <li><label class="check-option"><input type="checkbox" checked> Guía de ejercicios en formato accesible</label></li>
+                <li><label class="check-option"><input type="checkbox" checked> Enlace de sala virtual probado</label></li>
+                <li><label class="check-option"><input type="checkbox" checked> Computadoras de respaldo asignadas</label></li>
+                <li><label class="check-option"><input type="checkbox"> Grabación automática configurada</label></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subvista: PERFIL -->
+        <div id="org-sub-perfil" class="subview">
+          <div class="section-toolbar">
+            <h2 class="section-title">MI PERFIL (ORGANIZADOR)</h2>
+            <button type="button" class="btn-outline" data-org-nav="inicio">← Volver a Inicio</button>
+          </div>
+          <div class="profile-panel">
+            <p><strong>Nombre completo:</strong> Alonso López</p>
+            <p><strong>Rol actual:</strong> Organizador de actividades educativas</p>
+            <p><strong>Talleres coordinados:</strong> 9 encuentros prácticos realizados</p>
+            <p><strong>Permisos activos:</strong> Gestión de recursos y envío de notificaciones globales</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FRANJA INFERIOR COMÚN (FOOTER) -->
+    <footer class="bottom-footer" role="contentinfo">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <strong>RED DE APRENDIZAJE</strong>
+        </div>
+
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" onclick="openInfoModal('Ayuda', 'Si necesitas asistencia para usar la plataforma, ajustar el contraste o inscribirte a una actividad, escríbenos o utiliza el botón de tamaño de letra en tu Perfil.')">Ayuda</button>
+          <button type="button" class="footer-link-btn" onclick="openInfoModal('Contactos', 'Correo: soporte@redaprendizaje.org • Teléfono accesible: +51 01 555-0190 • Horario: Lunes a Sábado de 8:00 a 20:00.')">Contactos</button>
+        </div>
+
+        <div class="footer-switch">
+          <button type="button" id="btn-switch-role" class="btn-switch-role">
+            Cambiar a Entrevistado
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PANEL DE NOTIFICACIONES (PARTICIPANTE) -->
+  <div id="notifications-drawer" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="notif-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="notif-modal-title">Notificaciones</h2>
+        <button type="button" class="btn-close-modal" data-close-modal aria-label="Cerrar notificaciones">✕</button>
+      </div>
+      <ul id="notifications-list" class="notifications-list"></ul>
+      <div class="modal-footer">
+        <button type="button" id="btn-mark-read" class="btn-outline">Marcar todas como leídas</button>
+        <button type="button" class="btn-primary" data-close-modal>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AJUSTAR RECURSOS (ORGANIZADOR) -->
+  <div id="modal-resources" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resources-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="resources-modal-title">Ajustar recursos de la actividad</h2>
+        <button type="button" class="btn-close-modal" data-close-modal aria-label="Cerrar ventana">✕</button>
+      </div>
+      <form id="resources-form">
+        <div class="form-row">
+          <label for="res-kits">Equipos o guías disponibles</label>
+          <input type="number" id="res-kits" class="input-control" value="25" min="1" max="200">
+        </div>
+        <div class="form-row">
+          <label for="res-conflict">Regla ante alta demanda</label>
+          <select id="res-conflict" class="input-control">
+            <option value="dividir">Dividir en grupos de trabajo colaborativo</option>
+            <option value="lista">Activar lista de espera automática</option>
+            <option value="duplicar">Abrir un segundo horario el mismo día</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="check-option">
+            <input type="checkbox" id="res-access" checked> Garantizar copias en tipografía ampliada para baja visión
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn-primary">Aplicar ajustes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTIFICACIÓN GLOBAL (ORGANIZADOR) -->
+  <div id="modal-global-notif" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="global-notif-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="global-notif-title">Enviar notificación global</h2>
+        <button type="button" class="btn-close-modal" data-close-modal aria-label="Cerrar ventana">✕</button>
+      </div>
+      <form id="global-notif-form">
+        <div class="form-row">
+          <label for="notif-reason">Motivo del aviso</label>
+          <select id="notif-reason" class="input-control">
+            <option value="Cambio de fecha u horario">Cambio de fecha u horario</option>
+            <option value="Cambio de lugar o enlace">Cambio de lugar o enlace</option>
+            <option value="Actualización de materiales">Actualización de materiales</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="notif-message">Mensaje claro para todos los participantes</label>
+          <textarea id="notif-message" class="input-control" rows="3" required placeholder="Ej.: La clase de Python y JS se mueve al viernes a las 19:00 en la Sala 3."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" data-close-modal>Cancelar</button>
+          <button type="submit" class="btn-primary">Enviar a todos</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL GENÉRICO (AYUDA / CONTACTOS) -->
+  <div id="modal-info" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="info-modal-title">Información</h2>
+        <button type="button" class="btn-close-modal" data-close-modal aria-label="Cerrar ventana">✕</button>
+      </div>
+      <p id="info-modal-body"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" data-close-modal>Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO FLOTANTE DE RETROALIMENTACIÓN -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
